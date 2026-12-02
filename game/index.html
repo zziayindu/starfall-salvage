@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Salvage — an original arcade game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #04061a;
+    min-height: 100%;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  #wrap {
+    width: min(960px, 100%);
+    line-height: 0;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px #22306b, 0 0 42px rgba(55, 224, 255, 0.22);
+    cursor: crosshair;
+    background: #05081a;
+  }
+  #help {
+    width: min(960px, 100%);
+    color: #9fb0d8;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  #help b { color: #f2f6ff; }
+  #help .gold { color: #ffd23f; }
+</style>
+</head>
+<body>
+  <div id="wrap"><canvas id="game" width="960" height="600"></canvas></div>
+  <div id="help">
+    <b>STARFALL SALVAGE</b> — steer with the mouse or <b>←</b> <b>→</b> keys.
+    Catch falling star-shards for points, chain them for a <span class="gold">COMBO</span> up to ×5.
+    <span class="gold">Gold novas pay 5×</span> but explode on the ground.
+    Scrap damages your hull — 3 hits and the run is over. <b>P</b> pauses, <b>M</b> mutes, <b>R</b> restarts.
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
