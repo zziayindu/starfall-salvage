@@ -81,10 +81,13 @@ function buildShotScene(kind) {
       if (world.items.length >= 5 && world.combo >= 2) break;
     }
     screen = world.over ? 'over' : 'playing';
-    world.bannerTimer = 0;
+    // Keep the storm banner on the frozen frame: it is the readable sign
+    // that this wave is a comet storm, not an ordinary wave.
+    world.banner = `WAVE ${world.wave} — COMET STORM`;
+    world.bannerTimer = 1.6;
     return;
   }
-  const ticks = kind === 'end' ? 60 * 70 : 60 * 75;
+  const ticks = kind === 'end' ? 60 * 70 : 60 * 60;
   for (let i = 0; i < ticks; i++) {
     if (world.over) break;
     const steer = autopilot();
@@ -92,8 +95,10 @@ function buildShotScene(kind) {
     // game ends the honest way — scrap hits and novas detonate.
     update(1 / 60, 0, kind === 'end' ? null : steer);
     // In 'play' scenes freeze on a busy frame: several items falling,
-    // a combo running, points on the board, past the first wave.
-    if (kind === 'play' && world.wave >= 2 && world.items.length >= 4 && world.score > 800 && world.combo >= 2) break;
+    // a nova or power-up in view, a combo running, points on the board,
+    // past the first wave.
+    const hasSpecial = world.items.some((item) => item.kind === 'nova' || item.kind === 'magnet' || item.kind === 'shield');
+    if (kind === 'play' && world.wave >= 2 && world.items.length >= 4 && hasSpecial && world.score > 800 && world.combo >= 2) break;
   }
   if (kind === 'end' && !world.over) {
     // The seed still left the skiff alive: finish it deterministically by

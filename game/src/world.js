@@ -131,8 +131,6 @@ export function makeWorld(rng) {
   }
 
   function catchItem(item) {
-    const netHalf = (CONFIG.skiffWidth + (world.magnetTimer > 0 ? CONFIG.magnetWidthBonus : 0)) / 2;
-    void netHalf;
     if (item.kind === 'shard' || item.kind === 'nova') {
       world.combo = Math.min(world.combo + 1, CONFIG.comboWindow);
       world.bestCombo = Math.max(world.bestCombo, world.combo);
